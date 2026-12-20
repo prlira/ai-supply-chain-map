@@ -8,64 +8,98 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<aside id="panel">
-  <div class="kicker">AI supply chains · Stage 1: extraction</div>
-  <h1>The cloud has a floor. It is in Kolwezi.</h1>
-  <p class="lede">About 70% of the world's cobalt comes from DR Congo, much of it from the mines around Kolwezi in Lualaba province. Cobalt is one of the critical minerals behind data centres and chips. From orbit you can see the pits, but you cannot see the people.</p>
 
-  <ol id="stops">
-    <li data-stop="0"><span class="n">0</span><div><b>Overview</b><small>The frame, about 25 × 17 km</small></div></li>
-    <li data-stop="1"><span class="n">1</span><div><b>The mine belt</b><small>Swipe between 2017 and 2025</small></div></li>
-    <li data-stop="2"><span class="n">2</span><div><b>Where the pit meets the houses</b><small>Built-up land now inside a pit</small></div></li>
-    <li data-stop="3"><span class="n">3</span><div><b>Water that changes colour</b><small>Process and tailings ponds</small></div></li>
-    <li data-stop="4"><span class="n">4</span><div><b>Labour you cannot see from orbit</b><small>Artisanal miners and the limit of a pixel</small></div></li>
-    <li data-stop="5"><span class="n">5</span><div><b>Out of frame</b><small>Where the cobalt goes and who is accountable</small></div></li>
-  </ol>
-
-  <section id="story"></section>
-
-  <div class="navbtns">
-    <button id="prev" type="button">← Back</button>
-    <button id="next" type="button">Next →</button>
-  </div>
-
-  <details class="about">
-    <summary>Sources, method and limits</summary>
-    <p><b>Imagery:</b> Copernicus Sentinel-2 L2A true colour, 15 Jul 2017 and 13 Jul 2025 (tile 35LLJ), from the Sentinel-2 COGs on AWS. Contains modified Copernicus Sentinel data 2017 and 2025.</p>
-    <p><b>Terrain:</b> AWS Terrain Tiles (Terrarium). Its source elevation is older than the current pits, so pit depth is not shown accurately.</p>
-    <p><b>Outlines:</b> The mined-ground outline comes from a brightness threshold on the 2025 image, edited by hand. The ponds and the land lost to pits were hand-digitised at 10 m. They are approximate and not field-checked.</p>
-    <p><b>Text:</b> Amnesty International and IBGDH, <i>Powering Change or Business as Usual?</i> (2023); Pact / EGC, Kasulo baseline study (2021); OECD estimate as reported by ABC News (2023). See the README for links.</p>
-  </details>
-</aside>
-
-<main id="stage">
+<!-- The map stays fixed behind the story; the cards scroll over it. -->
+<div id="stage">
   <div id="map-before" class="map"></div>
   <div id="map" class="map"></div>
   <div id="swipe" hidden>
     <div class="handle" role="slider" aria-label="Swipe between 2017 and 2025" tabindex="0">⟷</div>
     <span class="yr left">2017</span><span class="yr right">2025</span>
   </div>
+</div>
 
-  <div id="legend">
-    <b>What the symbols say</b>
-    <div data-k="disturbed"><span class="sw sw-dist"></span>Bare, mined ground in 2025: pits, dumps, tailings</div>
-    <div data-k="taken"><span class="sw sw-taken"></span>Built-up in 2017, inside a pit by 2025</div>
-    <div data-k="pond"><span class="sw sw-pond"></span>Process or tailings water (judged by colour)</div>
-    <div data-k="tailings"><span class="sw sw-tail"></span>White tailings or stockpile</div>
-    <div data-k="grid" hidden><span class="sw sw-grid"></span>One Sentinel-2 pixel, 10 × 10 m</div>
-    <p>Base: Copernicus Sentinel-2, true colour, toned down so the symbols lead.</p>
-  </div>
+<main id="story">
 
-  <div id="chain">
-    <div class="chain-head">You are here in the AI supply chain</div>
-    <div class="steps">
-      <span class="st here">Mine<small>Kolwezi</small></span><i>→</i>
-      <span class="st">Refine</span><i>→</i>
-      <span class="st">Battery &amp; chip</span><i>→</i>
-      <span class="st">Data centre</span><i>→</i>
-      <span class="st">Model &amp; user</span>
+  <section class="step cover" data-stop="0">
+    <div class="cover-text">
+      <div class="kicker">AI supply chains · where it starts</div>
+      <h1>The cloud has a floor.<br>It is in Kolwezi.</h1>
+      <p>About 70% of the world's cobalt comes from DR Congo, much of it from the mines around Kolwezi. Cobalt is one of the minerals behind data centres and chips. From orbit you can see the pits, but you cannot see the people.</p>
+      <div class="scroll-cue">Scroll ↓</div>
     </div>
-  </div>
+  </section>
+
+  <section class="step" data-stop="0">
+    <div class="card">
+      <h2>A city beside its pits</h2>
+      <p>This view covers about 25 × 17 km. Kolwezi's streets fill the east. In the west, the <span class="k k-extract">orange line</span> marks ground stripped bare by industrial copper and cobalt mining in July 2025: open pits, waste dumps and tailings.</p>
+      <p>The satellite image is the realistic part of this map. It is evidence anyone can check. The coloured lines are the argument, and each colour means one thing.</p>
+    </div>
+  </section>
+
+  <section class="step right" data-stop="1">
+    <div class="card">
+      <h2>The mine belt, 2017 to 2025</h2>
+      <p>Drag the white handle. The left side shows July 2017 and the right side shows July 2025, so the same pixels show the change with no interpretation in between.</p>
+      <p>Kamoto Copper Company, owned 75% by Glencore's Katanga Mining and 25% by the state miner Gécamines, works the Kamoto, KOV and Mashamba East mines here. Other operators work nearby.</p>
+      <p class="policy">Developers: AI and chip companies rarely say which mines their minerals come from. Disclosure down to sites like these is the first lever.</p>
+    </div>
+  </section>
+
+  <section class="step right" data-stop="2">
+    <div class="card">
+      <h2>Where the pit meets the houses</h2>
+      <p>The <span class="k k-loss">red hatching</span> marks land that looked built-up in 2017 and is inside a pit by 2025. By a rough hand count it covers about 1.9 km². Swipe to compare.</p>
+      <p>Amnesty International and IBGDH (2023) documented forced evictions in Cité Gécamines, a Kolwezi neighbourhood of about 39,000 people beside the COMMUS mine. Some residents learned that their homes would be demolished when red crosses appeared on the walls.</p>
+      <p class="note">The red area is a reading of the imagery, not a mapped concession boundary.</p>
+      <p class="policy">Deployers: companies buying AI capacity can require suppliers to report resettlement and evictions, not only emissions.</p>
+    </div>
+  </section>
+
+  <section class="step" data-stop="3">
+    <div class="card">
+      <h2>Water that changes colour</h2>
+      <p>The natural lakes here are dark. The ponds outlined in <span class="k k-water">cyan</span> are bright turquoise or green and sit inside mine footprints, so they are probably process or tailings water. The <span class="k k-tail">white dashed</span> outline is a pale tailings deposit or stockpile.</p>
+      <p>The WG2 brief names ecosystem degradation, pollution and water stress as costs of the minerals AI depends on. This is what those words look like from orbit.</p>
+      <p class="note">These are judged by colour only. Only a water test could say what is in them.</p>
+      <p class="policy">All actors: environmental reporting for AI should reach back to mine water, not stop at the data centre's own use.</p>
+    </div>
+  </section>
+
+  <section class="step" data-stop="4">
+    <div class="card">
+      <h2>Labour you cannot see from orbit</h2>
+      <p>Each white square is one 10 × 10 m pixel. An artisanal shaft is often about a metre wide, and the person digging it does not appear in the image at all. So people need a symbol of their own.</p>
+      <div class="iso" id="iso"></div>
+      <p class="note">One figure stands for 100 people. About 2,000 artisanal miners work at Kasulo, a site inside a busy Kolwezi neighbourhood. The block shown here is an ordinary part of the city, not Kasulo.</p>
+      <p>The OECD estimated in 2020 that 18–30% of Congo's cobalt is dug by hand. In 2022 the US Department of Labor added lithium-ion batteries to its list of goods made with child labour, citing Congo's cobalt.</p>
+      <p class="policy">Consumers: a label can only list what the supply chain records. Asking for worker-level traceability puts pressure on it.</p>
+    </div>
+  </section>
+
+  <section class="step" data-stop="5">
+    <div class="card">
+      <h2>Out of frame</h2>
+      <p>The ore and cobalt hydroxide leave by road and rail for export ports such as Dar es Salaam and Durban. They are refined abroad and end up in batteries, chips and the backup power of data centres. By then, Kolwezi is invisible.</p>
+      <p class="chain"><b>Mine · Kolwezi</b> → refine → battery and chip → data centre → model and user</p>
+      <p>WG2 asks each group of actors to make that path visible:</p>
+      <p><b>Developers and their subsidiaries</b> can disclose mineral sources down to the mine and publish their audits.<br>
+         <b>Deployers</b> can make supplier labour and resettlement standards part of procurement.<br>
+         <b>Consumers</b> can ask for traceable products and reward them.</p>
+      <p class="note">The dashed arrows show direction only, not exact routes.</p>
+    </div>
+  </section>
+
+  <section class="step end" data-stop="5">
+    <div class="card small">
+      <h3>Sources and method</h3>
+      <p>Imagery: Copernicus Sentinel-2 L2A true colour, 15 Jul 2017 and 13 Jul 2025 (tile 35LLJ), toned down so the symbols lead. Contains modified Copernicus Sentinel data 2017 and 2025. Terrain: AWS Terrain Tiles, which are older than the current pits.</p>
+      <p>The mined-ground outline comes from a brightness threshold on the 2025 image, edited by hand. Ponds and lost land were hand-digitised at 10 m. All outlines are approximate and not field-checked.</p>
+      <p>Text: WG 2 brief; Amnesty International and IBGDH, <i>Powering Change or Business as Usual?</i> (2023); Pact / EGC Kasulo baseline (2021); ABC News (2023); Wikipedia, "Kamoto mine". Links are in the README.</p>
+    </div>
+  </section>
+
 </main>
 
 <script src="lib/maplibre-gl.js"></script>

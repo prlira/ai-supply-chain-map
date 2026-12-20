@@ -2,7 +2,11 @@
 
 A small story webmap for **WG 2: AI Supply Chains**. It looks at one place in the chain, the first one: the copper and cobalt mines of Kolwezi, Lualaba, DR Congo. It uses **symbolic realism**: a realistic raster base, with symbols placed on it to show the costs the image alone can't.
 
-![Overview](screenshots/0-overview.png)
+![Cover](screenshots/0-cover.png)
+
+![Where the pit meets the houses](screenshots/2-homes-to-pit.png)
+
+**Layout:** an ArcGIS StoryMap-style scroll. The map is fixed and full screen, and story cards float over it as you scroll. Each card sets the camera and the emphasis. There is no side panel and no legend box. Each symbol's meaning sits in the sentence that introduces it, with a small inline key.
 
 ## Run it
 
@@ -28,14 +32,14 @@ Each principle is written as the principle, then the decision compared with an a
 
 1. **Hierarchy: the base recedes and the message leads.** The imagery stays recognisable but loses saturation and brightness, unlike a full-colour satellite basemap that competes with everything. The 40 m context outside the study frame is darker still, so the 10 m frame reads as the subject.
 2. **One colour, one meaning.** Orange means extraction, red hatching means homes lost, cyan means water, and white dashes mean tailings. This avoids a rainbow of categories. Red appears in only one place, so it reads as the alarm.
-3. **Emphasis by stop, not by removal.** At each story stop, the active symbol group is at full strength and the others fade to 25%. The reader keeps the context but knows where to look.
+3. **Emphasis by stop, not by removal.** At each scroll section, the active symbol group is at full strength and the others fade to 25%. The reader keeps the context but knows where to look.
 4. **Show change with the same pixels.** A 2017 and 2025 swipe uses two synced MapLibre maps instead of an interpreted change layer, so the reader can check the claim.
 5. **Make the limit of realism visible.** Stop 4 zooms into the 10 m pixels, using `raster-resampling: nearest` and a 10 m grid. This shows why people need a symbol: a shaft is about 1 m wide.
 6. **Honesty.** Outlines are approximate and labelled that way. The ponds are judged by colour. The red area is a reading of the imagery, not a concession boundary. The terrain model is older than the pits.
 
-## Story stops
+## Story sections (scroll)
 
-0. **Overview.** The frame, the city and the mine belt.
+0. **Cover and overview.** The title over the map, then the frame, the city and the mine belt.
 1. **The mine belt.** 2017 vs 2025 swipe. Developers: disclosure down to the mine.
 2. **Where the pit meets the houses.** Built-up land that became pit, and Amnesty's findings on Cité Gécamines. Deployers: supplier audits that include evictions.
 3. **Water that changes colour.** Process and tailings ponds. Environmental reporting that reaches the mine.

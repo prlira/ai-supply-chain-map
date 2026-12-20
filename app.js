@@ -49,6 +49,7 @@ const START = { center: [25.445, -10.725], zoom: 11.9, pitch: 35, bearing: 0 };
 const map = new maplibregl.Map({
   container: 'map', style: baseStyle(2025), ...START,
   maxBounds: [[25.18, -10.9], [25.72, -10.5]], maxPitch: 70, attributionControl: false,
+  scrollZoom: false, // the mouse wheel scrolls the story, not the map
 });
 map.addControl(new maplibregl.AttributionControl({
   compact: true,
@@ -104,7 +105,7 @@ const ROUTES = {
   type: 'FeatureCollection',
   features: [
     { type: 'Feature', properties: { name: 'east' },
-      geometry: { type: 'LineString', coordinates: [[25.475, -10.728], [25.66, -10.70]] } },
+      geometry: { type: 'LineString', coordinates: [[25.475, -10.728], [25.63, -10.705]] } },
     { type: 'Feature', properties: { name: 'south' },
       geometry: { type: 'LineString', coordinates: [[25.475, -10.735], [25.60, -10.83]] } },
   ],
@@ -154,7 +155,9 @@ map.on('load', async () => {
 
   addLabels(features);
   addPopups();
+  document.body.classList.add('cover-on');
   go(0, true);
+  startScroll();
 });
 
 /* ---------- labels (HTML markers, so no glyph server is needed) ---------- */
@@ -178,7 +181,7 @@ function addLabels(features) {
   label([25.395, -10.764], 'Tailings dam, green water', 'water', [3]);
   label([GRID_CENTER[0] + 0.0004, GRID_CENTER[1] + 0.0018], '1 pixel = 10 × 10 m', 'note', [4]);
   label([25.505, -10.765], 'Airport', '', [0, 5]);
-  label([25.625, -10.693], 'to Dar es Salaam →', 'note', [5]);
+  label([25.60, -10.698], 'to Dar es Salaam →', 'note', [5]);
   label([25.585, -10.83], 'to Durban ↘', 'note', [5]);
 }
 function centroid(g) {
@@ -245,61 +248,28 @@ const STOPS = [
   {
     camera: { center: [25.445, -10.725], zoom: 11.9, pitch: 35, bearing: 0 },
     show: ['disturbed', 'taken', 'pond', 'tailings'],
-    html: `<h2>A city beside its pits</h2>
-      <p>This frame is about 25 × 17 km. Kolwezi's streets fill the east. In the west, the orange line marks ground stripped bare by industrial copper and cobalt mining in July 2025: open pits, waste dumps and tailings.</p>
-      <p>The satellite image is the realistic part of the map. It is evidence anyone can check. The coloured symbols are the argument: each colour means one thing.</p>
-      <p class="policy">WG2 asks who keeps AI's material costs hidden. Step through the stops to see what this one place shows, and what it can't.</p>`,
   },
   {
     camera: { center: [25.40, -10.72], zoom: 12.7, pitch: 55, bearing: -20 },
-    show: ['disturbed'], swipe: true,
-    html: `<h2>The mine belt, 2017 → 2025</h2>
-      <p>Drag the white handle. The left side shows July 2017 and the right side shows July 2025, so the same pixels show the change without any interpretation.</p>
-      <p>Around Kolwezi, Kamoto Copper Company, a joint venture of Glencore's Katanga Mining (75%) and the state miner Gécamines (25%), mines Kamoto, KOV and Mashamba East. Other operators work nearby.</p>
-      <p class="policy"><b>Developers:</b> AI and chip companies rarely say which mines their minerals come from. Disclosure down to mine sites like these is the first lever.</p>
-      <p class="src">Sources: Copernicus Sentinel-2; Wikipedia, "Kamoto mine".</p>`,
+    show: ['disturbed'], swipe: true, side: 'right',
   },
   {
-    camera: { center: [25.462, -10.727], zoom: 13.8, pitch: 25, bearing: 0 },
-    swipeAt: 0.42,
+    camera: { center: [25.449, -10.727], zoom: 13.8, pitch: 25, bearing: 0 },
+    swipeAt: 0.27,
+    side: 'right',
     show: ['taken'], swipe: true,
-    html: `<h2>Where the pit meets the houses</h2>
-      <p>The red hatching marks land that looked built-up in 2017 and is inside a pit in 2025, about 1.9 km² by a rough hand count. Swipe to compare.</p>
-      <p>Amnesty International and IBGDH (2023) documented forced evictions in Cité Gécamines, a Kolwezi neighbourhood of about 39,000 people beside the COMMUS mine. Some residents found out their homes would be demolished when red crosses appeared on their walls.</p>
-      <p class="src">The red area is a reading of the imagery, not a mapped concession boundary.</p>
-      <p class="policy"><b>Deployers:</b> companies buying AI capacity can require suppliers to report resettlement and eviction records, not only emissions.</p>`,
   },
   {
     camera: { center: [25.418, -10.735], zoom: 12.5, pitch: 30, bearing: 0 },
     show: ['pond', 'tailings'],
-    html: `<h2>Water that changes colour</h2>
-      <p>Natural lakes here are dark. The ponds outlined in cyan are bright turquoise or green and sit inside mine footprints, so they are probably process or tailings water.</p>
-      <p>The WG2 brief names ecosystem degradation, pollution and water stress as costs of the minerals AI depends on. This is what those words look like from orbit.</p>
-      <p class="src">Judged by colour only. A water test would be needed to say what is in them.</p>
-      <p class="policy"><b>All actors:</b> environmental reporting for AI should reach back to mine water, not stop at the data centre's own water use.</p>`,
   },
   {
     camera: { center: [GRID_CENTER[0] + 0.0004, GRID_CENTER[1]], zoom: 16.6, pitch: 0, bearing: 0 },
     show: ['grid'], grid: true,
-    html: `<h2>Labour you cannot see from orbit</h2>
-      <p>Each white square is one 10 × 10 m pixel. An artisanal shaft is often about a metre wide, and the person digging it does not appear in the image at all. So people need a symbol of their own.</p>
-      <div class="iso">${figure.repeat(20)}</div>
-      <p class="iso-cap">One figure = 100 people. About 2,000 artisanal miners work at Kasulo, a site inside a busy Kolwezi neighbourhood. This block is an ordinary part of the city, not the Kasulo site.</p>
-      <p>The OECD estimated in 2020 that 18–30% of Congo's cobalt is mined by hand. In 2022 the US Department of Labor added lithium-ion batteries to its list of goods made with child labour, citing Congo's cobalt.</p>
-      <p class="policy"><b>Consumers:</b> a label can only list what the supply chain records. Asking for worker-level traceability is how users put pressure on it.</p>
-      <p class="src">Sources: Pact / EGC Kasulo baseline (2021), citing Carter & Sturmes (2020); ABC News (2023).</p>`,
   },
   {
     camera: { center: [25.48, -10.73], zoom: 11.2, pitch: 0, bearing: 0 },
     show: ['disturbed', 'routes'], routes: true,
-    html: `<h2>Out of frame</h2>
-      <p>The ore and hydroxide leave by road and rail to export ports such as Dar es Salaam and Durban. They are refined abroad and end up in batteries, chips and the backup power of data centres. By then, Kolwezi is invisible.</p>
-      <div class="actors">
-        <div><b>Developers and subsidiaries:</b> disclose mineral sources to the mine, and publish audits.</div>
-        <div><b>Deployers:</b> make supplier labour and resettlement standards part of procurement.</div>
-        <div><b>Consumers:</b> ask for, and reward, traceable products.</div>
-      </div>
-      <p class="src">The arrows show direction only, not exact routes.</p>`,
   },
 ];
 
@@ -315,14 +285,11 @@ const FULL = {
   'pond-fill': ['fill-opacity', 0.16], 'pond-line': ['line-opacity', 1], 'tailings-line': ['line-opacity', 1],
 };
 
-let current = 0;
+let current = -1;
 function go(i, instant) {
-  current = Math.max(0, Math.min(STOPS.length - 1, i));
+  if (i === current) return;
+  current = i;
   const s = STOPS[current];
-  document.querySelectorAll('#stops li').forEach(li => li.classList.toggle('on', +li.dataset.stop === current));
-  document.getElementById('story').innerHTML = s.html;
-  document.getElementById('prev').disabled = current === 0;
-  document.getElementById('next').disabled = current === STOPS.length - 1;
 
   // Emphasis: the active groups at full strength, the rest faded to about a quarter.
   for (const [g, ids] of Object.entries(GROUPS)) {
@@ -335,27 +302,33 @@ function go(i, instant) {
   map.setLayoutProperty('grid-line', 'visibility', s.grid ? 'visible' : 'none');
   map.setLayoutProperty('grid-cell', 'visibility', s.grid ? 'visible' : 'none');
   map.setLayoutProperty('routes', 'visibility', s.routes ? 'visible' : 'none');
-  // Up close, show the pixels as square pixels: that is the point of stop 4.
+  // Up close, show the pixels as square pixels: that is the point of the labour stop.
   map.setPaintProperty('s2', 'raster-resampling', s.grid ? 'nearest' : 'linear');
-
-  document.querySelectorAll('#legend > div[data-k]').forEach(d => {
-    const k = d.dataset.k;
-    if (k === 'grid') { d.hidden = !s.grid; return; }
-    d.classList.toggle('dim', !s.show.includes(k));
-  });
   labels.forEach(l => { l.el.style.display = l.stops.includes(current) ? '' : 'none'; });
-  document.getElementById('chain').classList.toggle('out', !!s.routes);
 
+  // Keep the subject clear of the floating card.
+  const w = window.innerWidth > 720 ? Math.min(480, window.innerWidth * 0.4) : 0;
+  // Put the swipe line through the subject, i.e. the middle of the area the card leaves free.
   if (s.swipeAt) swipeX = s.swipeAt;
+  else if (s.swipe) swipeX = s.side === 'right' ? (window.innerWidth - w) / 2 / window.innerWidth
+                                           : (window.innerWidth + w) / 2 / window.innerWidth;
   showSwipe(!!s.swipe);
-  if (instant) map.jumpTo(s.camera); else map.flyTo({ ...s.camera, duration: 2200, essential: true });
+  const padding = s.side === 'right' ? { right: w, left: 0, top: 0, bottom: 0 } : { left: w, right: 0, top: 0, bottom: 0 };
+  const cam = { ...s.camera, padding };
+  if (instant) map.jumpTo(cam); else map.flyTo({ ...cam, duration: 2000, essential: true });
 }
 
-document.querySelectorAll('#stops li').forEach(li => li.addEventListener('click', () => go(+li.dataset.stop)));
-document.getElementById('prev').addEventListener('click', () => go(current - 1));
-document.getElementById('next').addEventListener('click', () => go(current + 1));
-document.addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('#swipe')) return;
-  if (e.key === 'ArrowRight' || e.key === 'PageDown') go(current + 1);
-  if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(current - 1);
-});
+// Scroll-driven: whichever story section is mostly in view sets the map.
+function startScroll() {
+  const steps = [...document.querySelectorAll('.step')];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      document.body.classList.toggle('cover-on', e.target.classList.contains('cover'));
+      go(+e.target.dataset.stop);
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach(st => io.observe(st));
+}
+
+document.getElementById('iso').innerHTML = figure.repeat(20);
