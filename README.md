@@ -1,4 +1,4 @@
-# The cloud has a floor: cobalt mining at Kolwezi
+# AI starts in a mine, not in the cloud: cobalt at Kolwezi
 
 A small story webmap for **WG 2: AI Supply Chains**. It looks at one place in the chain, the first one: the copper and cobalt mines of Kolwezi, Lualaba, DR Congo. It uses **symbolic realism**: a realistic raster base, with symbols placed on it to show the costs the image alone can't.
 
@@ -39,6 +39,8 @@ Each principle is written as the principle, then the decision compared with an a
 
 ## Story sections (scroll)
 
+Every card title is a blunt "X, not Y" statement that leads with the fact.
+
 0. **Cover and overview.** The title over the map, then the frame, the city and the mine belt.
 1. **The mine belt.** 2017 vs 2025 swipe. Developers: disclosure down to the mine.
 2. **Where the pit meets the houses.** Built-up land that became pit, and Amnesty's findings on Cité Gécamines. Deployers: supplier audits that include evictions.
@@ -67,7 +69,7 @@ Contains modified Copernicus Sentinel data 2017, 2025.
 - Amnesty International and IBGDH (2023), *Powering Change or Business as Usual? Forced evictions at industrial cobalt and copper mines in the DRC*. <https://www.amnesty.org/en/latest/news/2023/09/drc-cobalt-and-copper-mining-for-batteries-leading-to-human-rights-abuses/>
 - Pole Institute for EGC / Pact (2021), *Socio-economic baseline study, Kasulo, Kolwezi*. It cites Carter & Sturmes (2020) for about 2,000 miners. <https://www.securityhumanrightshub.org/media/pdf/resources/Baseline+Study+Cobalt+ASM+Mining+-+7.28.2021.pdf>
 - ABC News (8 Feb 2023), *Cobalt mining transforms a city in the Democratic Republic of Congo*. It reports the 70% DRC share, the OECD 2020 estimate of 18–30% artisanal, and the US DoL 2022 listing. <https://www.goodmorningamerica.com/news/story/cobalt-mining-transforms-city-democratic-republic-congo-satellite-96795773>
-- Wikipedia, *Kamoto mine*, for KCC ownership and the KOV and Mashamba East operations.
+- Wikipedia, *Kamoto mine*, for KCC ownership and the KOV and Mashamba East operations; *Kolwezi* for the population (about 573,000 in 2015).
 
 ## Limits
 
