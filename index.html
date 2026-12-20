@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cloud has a floor: cobalt mining at Kolwezi</title>
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="panel">
+  <div class="kicker">AI supply chains · Stage 1: extraction</div>
+  <h1>The cloud has a floor. It is in Kolwezi.</h1>
+  <p class="lede">About 70% of the world's cobalt comes from DR Congo, much of it from the mines around Kolwezi in Lualaba province. Cobalt is one of the critical minerals behind data centres and chips. From orbit you can see the pits, but you cannot see the people.</p>
+
+  <ol id="stops">
+    <li data-stop="0"><span class="n">0</span><div><b>Overview</b><small>The frame, about 25 × 17 km</small></div></li>
+    <li data-stop="1"><span class="n">1</span><div><b>The mine belt</b><small>Swipe between 2017 and 2025</small></div></li>
+    <li data-stop="2"><span class="n">2</span><div><b>Where the pit meets the houses</b><small>Built-up land now inside a pit</small></div></li>
+    <li data-stop="3"><span class="n">3</span><div><b>Water that changes colour</b><small>Process and tailings ponds</small></div></li>
+    <li data-stop="4"><span class="n">4</span><div><b>Labour you cannot see from orbit</b><small>Artisanal miners and the limit of a pixel</small></div></li>
+    <li data-stop="5"><span class="n">5</span><div><b>Out of frame</b><small>Where the cobalt goes and who is accountable</small></div></li>
+  </ol>
+
+  <section id="story"></section>
+
+  <div class="navbtns">
+    <button id="prev" type="button">← Back</button>
+    <button id="next" type="button">Next →</button>
+  </div>
+
+  <details class="about">
+    <summary>Sources, method and limits</summary>
+    <p><b>Imagery:</b> Copernicus Sentinel-2 L2A true colour, 15 Jul 2017 and 13 Jul 2025 (tile 35LLJ), from the Sentinel-2 COGs on AWS. Contains modified Copernicus Sentinel data 2017 and 2025.</p>
+    <p><b>Terrain:</b> AWS Terrain Tiles (Terrarium). Its source elevation is older than the current pits, so pit depth is not shown accurately.</p>
+    <p><b>Outlines:</b> The mined-ground outline comes from a brightness threshold on the 2025 image, edited by hand. The ponds and the land lost to pits were hand-digitised at 10 m. They are approximate and not field-checked.</p>
+    <p><b>Text:</b> Amnesty International and IBGDH, <i>Powering Change or Business as Usual?</i> (2023); Pact / EGC, Kasulo baseline study (2021); OECD estimate as reported by ABC News (2023). See the README for links.</p>
+  </details>
+</aside>
+
+<main id="stage">
+  <div id="map-before" class="map"></div>
+  <div id="map" class="map"></div>
+  <div id="swipe" hidden>
+    <div class="handle" role="slider" aria-label="Swipe between 2017 and 2025" tabindex="0">⟷</div>
+    <span class="yr left">2017</span><span class="yr right">2025</span>
+  </div>
+
+  <div id="legend">
+    <b>What the symbols say</b>
+    <div data-k="disturbed"><span class="sw sw-dist"></span>Bare, mined ground in 2025: pits, dumps, tailings</div>
+    <div data-k="taken"><span class="sw sw-taken"></span>Built-up in 2017, inside a pit by 2025</div>
+    <div data-k="pond"><span class="sw sw-pond"></span>Process or tailings water (judged by colour)</div>
+    <div data-k="tailings"><span class="sw sw-tail"></span>White tailings or stockpile</div>
+    <div data-k="grid" hidden><span class="sw sw-grid"></span>One Sentinel-2 pixel, 10 × 10 m</div>
+    <p>Base: Copernicus Sentinel-2, true colour, toned down so the symbols lead.</p>
+  </div>
+
+  <div id="chain">
+    <div class="chain-head">You are here in the AI supply chain</div>
+    <div class="steps">
+      <span class="st here">Mine<small>Kolwezi</small></span><i>→</i>
+      <span class="st">Refine</span><i>→</i>
+      <span class="st">Battery &amp; chip</span><i>→</i>
+      <span class="st">Data centre</span><i>→</i>
+      <span class="st">Model &amp; user</span>
+    </div>
+  </div>
+</main>
+
+<script src="lib/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
